@@ -13,7 +13,7 @@ impl<T: Ord> BTree<T> {
             Self::Cons(original, freq, ..) if value == *original => { *freq += 1; },
             Self::Cons(original, _, left, _) if value < *original => left.insert(value),
             Self::Cons(_, _, _, right) => right.insert(value),
-            Self::Nil => { *self = Self::Cons(value, 1, Box::new(Self::Nil), Box::new(Self::Nil)); }
+            Self::Nil => { *self = Self::Cons(value, 1, Box::new(Self::Nil), Box::new(Self::Nil)); },
         }
     }
 
